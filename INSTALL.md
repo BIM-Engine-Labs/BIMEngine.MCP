@@ -5,7 +5,7 @@ Use Windows x64 with the relevant Autodesk 2027 products. The installer targets 
 ## Windows setup
 
 1. Download [BIMEngine.Setup.exe](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/latest/download/BIMEngine.Setup.exe) and [SHA256SUMS.txt](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/latest/download/SHA256SUMS.txt) from the same release. Run `Get-FileHash .\BIMEngine.Setup.exe -Algorithm SHA256` in the download directory and compare the result with the EXE line. Stop on any mismatch.
-2. Run the EXE. It uses Windows PowerShell 5.1 and respects local policy. It includes the verified packages and only contacts GitHub when you click **Check for updates**. A newer version opens a prompt to visit the official download page.
+2. Run the EXE. It uses Windows PowerShell 5.1 and respects local policy. It includes the verified packages and only contacts GitHub when you click **Check for updates**. When a newer installer is available, Setup offers to open its download page. The Revit, AutoCAD and Plant 3D add-ins do not poll GitHub or show update alerts while you work. You can check while applications are open. Close the affected hosts before applying changes in the newer installer.
 3. Choose **Install** for new add-ins, **Update** for an older installed version, **Repair** to restore damaged files, or **Uninstall** for removal. Review the selected products and destinations. AutoCAD and Plant 3D must both be closed for either CAD add-in.
 4. Wait for file verification and open the host to confirm the BIMEngine MCP ribbon panel. Keep the EXE for maintenance or download it again. This release does not add a Windows Installed apps entry.
 
