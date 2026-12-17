@@ -1,27 +1,51 @@
 # BIMEngine MCP
 
-Connect an MCP client to **Revit 2027**, **AutoCAD 2027** and **AutoCAD Plant 3D 2027** on Windows x64. Each add-in runs inside its Autodesk application. You can install one product or any combination of the three.
+Control **Revit 2027**, **AutoCAD 2027** and **AutoCAD Plant 3D 2027** from an MCP client. Each add-in runs inside its Autodesk application. Start by asking your client which model, drawing or project is open.
 
-[Download the latest release](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/latest) · [Installation guide](INSTALL.md) · [Report a problem](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/issues)
+**[Download BIMEngine.Setup.exe · Windows x64 · 44.9 MB](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.1/BIMEngine.Setup.exe)**
 
-## Get started
+[العربية](README.ar.md) · [Installation guide](INSTALL.md) · [Release notes and checksums](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.2.1)
 
-1. Download [BIMEngine.Setup.exe](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/latest/download/BIMEngine.Setup.exe) and check its SHA-256 against `SHA256SUMS.txt` from the same release. The installer is unsigned. Follow your organization's software policy.
-2. Save your work and close the affected applications. Run Setup as the Windows user who will use the add-ins. Choose **Install** for new add-ins or **Update** for previous versions. Review the selected applications and confirm. The EXE includes all three offline packages.
-3. Start the application. Find **BIMEngine MCP** on the Add-ins or Plug-ins tab and open **Settings**. Copy the endpoint into your MCP client.
+## What changed in v1.2.1
 
-| Application | Default endpoint | First check |
+The updated installer runs without PowerShell and includes all three add-ins for offline installation. If you saw “running scripts is disabled” when launching Setup, download the EXE again. The new file version is **1.2.1.1**. The add-ins remain at **1.2.1**, so a working installation needs no changes.
+
+## Install
+
+Use Windows x64 with .NET Framework 4.8 or later and at least one supported Autodesk 2027 application. Setup is unsigned. Check the [SHA-256 digest](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.2.1) and follow your organization's software policy.
+
+1. Save your work and close the applications you want to update. Close **both** AutoCAD and Plant 3D for either CAD add-in.
+2. Run the EXE as the Windows user who runs Autodesk. Select the products you need, choose **Review install**, then **Install**. For an older version, choose **Update**.
+3. Open your Autodesk application and a test document. Find **BIMEngine MCP** on the **Add-Ins** or **Plug-ins** tab.
+
+<p align="center">
+  <img src="images/setup.png" width="670" alt="Setup showing add-in selection for Revit, AutoCAD and Plant 3D 2027">
+</p>
+
+## Connect your first client
+
+Open **Settings** on the BIMEngine MCP ribbon panel. Keep **This computer** selected. If the service is stopped, use **Start Service** on the ribbon. Copy **Endpoint URL** with the button beside it and add it as an HTTP MCP server in your client. Keep the Autodesk application open.
+
+| Application | Default local URL | Ask your client |
 | --- | --- | --- |
-| Revit | `http://127.0.0.1:8085/mcp` | `ce_rvt_doc_list` |
-| AutoCAD | `http://127.0.0.1:8086/mcp` | `ce_cad_doc_list` |
-| Plant 3D | `http://127.0.0.1:8087/mcp` | `ce_plant_project_active` |
+| Revit | `http://127.0.0.1:8085/mcp` | “List the open Revit documents.” |
+| AutoCAD | `http://127.0.0.1:8086/mcp` | “Which drawings are open in AutoCAD?” |
+| Plant 3D | `http://127.0.0.1:8087/mcp` | “Show the active Plant 3D project.” |
 
-## Before you connect
+<p align="center">
+  <img src="images/connection.png" width="510" alt="Revit connection settings showing Running, the local endpoint, the copy button and Native First">
+</p>
 
-The default **This computer** mode is local to the host. Local clients do not need a key. Only connect clients you trust. Script execution defaults to On and allows code to run with your Windows permissions. **Stop Scripts** keeps it off across restarts until you choose **Start Scripts**. Each product remembers its own switch and script policy.
+The screenshot uses an example Revit session. If you changed the port, use the address displayed in **Settings**. See [client configuration and first checks](INSTALL.md#connect-an-mcp-client).
 
-For **Local network (LAN)**, use **Copy LAN key** and configure your client to send `Authorization: Bearer <key>` on each request. This key is specific to the product and Windows account. **Reset key** revokes the previous key for future requests. Never share keys in URLs, logs or issue reports. The listener uses plain HTTP. Keep it on a protected private network or encrypted tunnel and do not expose it to the internet.
+**Only connect trusted clients.** Script execution is on by default and uses your Windows permissions. Select **Stop Scripts** on the ribbon to keep it off across restarts. Review [script policies and LAN access](INSTALL.md#scripts-and-network-access) before enabling remote access.
 
-## Support
+## Manual downloads
 
-Include the add-in version, host version, expected behavior and steps using a test model. Remove credentials, project data and identifying paths. This repository distributes compiled plugins, setup utilities and documentation. The automatically generated source archives contain the documentation repository. Get the installation packages from the release assets.
+Most users only need the EXE. For manual deployment, choose one ZIP and follow its `INSTALL.txt`.
+
+[Revit ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.1/BIMEngine.Revit.MCP-2027-1.2.1.zip) · [AutoCAD ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.1/BIMEngine.AutoCAD.MCP-2027-1.2.1.zip) · [Plant 3D ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.1/BIMEngine.Plant3D.MCP-2027-1.2.1.zip)
+
+GitHub's **Source code** archives contain this public documentation. Use the files linked above to install the add-ins.
+
+[Update, repair or remove](INSTALL.md#maintenance) · [Troubleshooting](INSTALL.md#troubleshooting) · [Report an issue](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/issues)

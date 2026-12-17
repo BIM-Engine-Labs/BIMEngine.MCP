@@ -1,57 +1,115 @@
-# Install and maintain BIMEngine MCP
+# Install and use BIMEngine MCP 1.2.1
 
-Use Windows x64 with the relevant Autodesk 2027 products. The installer targets the current Windows user. Run it under the account that uses Autodesk. Save your work and close the affected hosts before changing their add-ins.
+[Download Setup for Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.1/BIMEngine.Setup.exe) · [Quick start](README.md) · [الشرح بالعربية](README.ar.md)
 
-## Windows setup
+## Before you start
 
-1. Download [BIMEngine.Setup.exe](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/latest/download/BIMEngine.Setup.exe) and [SHA256SUMS.txt](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/latest/download/SHA256SUMS.txt) from the same release. Run `Get-FileHash .\BIMEngine.Setup.exe -Algorithm SHA256` in the download directory and compare the result with the EXE line. Stop on any mismatch.
-2. Run the EXE. It uses Windows PowerShell 5.1 and respects local policy. It includes the verified packages and only contacts GitHub when you click **Check for updates**. When a newer installer is available, Setup offers to open its download page. The Revit, AutoCAD and Plant 3D add-ins do not poll GitHub or show update alerts while you work. You can check while applications are open. Close the affected hosts before applying changes in the newer installer.
-3. Choose **Install** for new add-ins, **Update** for an older installed version, **Repair** to restore damaged files, or **Uninstall** for removal. Review the selected products and destinations. AutoCAD and Plant 3D must both be closed for either CAD add-in.
-4. Wait for file verification and open the host to confirm the BIMEngine MCP ribbon panel. Keep the EXE for maintenance or download it again. This release does not add a Windows Installed apps entry.
+- Use a Windows x64 PC with .NET Framework 4.8 or later and Revit, AutoCAD or AutoCAD Plant 3D **2027** installed.
+- Sign in as the Windows user who runs Autodesk. The add-ins install in that user's profile. The account also needs write access to `C:\bim-engine-labs`.
+- The current installer has **file version 1.2.1.1**. In Explorer, open **Properties → Details** to check. The add-in version displayed in Setup is **1.2.1**.
+- The EXE is unsigned. Follow your organization's software policy. To verify your download, run the following in **Command Prompt** in the download folder. Compare the result with the SHA-256 value in the [release notes](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.2.1). Stop if it differs.
 
-## Other installation options
-
-- **Online** — Download `Install-BIMEngine.ps1`. It fetches only the selected packages for its own release and verifies embedded SHA-256 hashes. Get a new installer for each new version.
-- **Offline** — Extract the complete `BIMEngine.MCP-2027-Offline-<version>.zip` into a new folder. Keep the inner ZIP files intact and run the installer there with `-Offline`.
-- **Manual** — Extract an individual product ZIP and follow its `INSTALL.txt`. Back up the existing BIMEngine entries first. The automatic GitHub source archives do not contain the plugins.
-
-Compare the output of `Get-FileHash .\Install-BIMEngine.ps1 -Algorithm SHA256` with the release's `SHA256SUMS.txt`. The EXE and PowerShell installers are unsigned. Follow your organization's execution policy. If scripts are restricted, use the individual packages or ask your IT administrator to review the installer.
-
-## PowerShell examples
-
-Windows PowerShell 5.1 and PowerShell 7 on Windows x64 are supported. Use the menu or pass an action. You can preview changes with `-WhatIf`.
-
-```powershell
-.\Install-BIMEngine.ps1 -Action Status
-.\Install-BIMEngine.ps1 -Action Install -Products Revit,Plant3D
-.\Install-BIMEngine.ps1 -Action Install -Offline
-.\Install-BIMEngine.ps1 -Action Check
-.\Install-BIMEngine.ps1 -Action Update -Products AutoCAD
-.\Install-BIMEngine.ps1 -Action Repair -Products Plant3D
-.\Install-BIMEngine.ps1 -Action Uninstall -Products Revit
+```bat
+certutil -hashfile BIMEngine.Setup.exe SHA256
 ```
 
-**Check** queries the latest published version. **Install** and **Update** use the version pinned in the downloaded installer. **Repair** replaces the selected plugin files. **Uninstall** removes selected BIMEngine entries and retains your settings, scripts and a backup. If a replacement fails, the installer attempts to restore earlier files in reverse order. A backup is not a substitute for your own project backups.
+## Install with Setup
 
-## Locations
+1. Save your work and close Revit if changing its add-in. For either CAD add-in, close **AutoCAD**, **Plant 3D** and any running **Core Console** sessions.
+2. Run `BIMEngine.Setup.exe`. The EXE includes all three packages and works offline without invoking PowerShell.
+3. Choose **Install** for a new add-in or **Update** for an older one. Select only the applications you want. Setup checks for supported 2027 installations.
+4. Choose **Review install** or **Review update**. Expand **Installation locations and scope** to check the destinations. Use **Back** to change your selection.
+5. Confirm the action. Wait for verification and select **Done**.
 
-| Product | Destination relative to `%APPDATA%` |
+<p align="center">
+  <img src="images/review.png" width="645" alt="Review install lists each selected application and version before confirmation">
+</p>
+
+Open the Autodesk application and review any add-in trust prompt according to your IT policy. Confirm that the **BIMEngine MCP** ribbon panel appears on **Add-Ins** or **Plug-ins**. Setup verifies files. The connection test below confirms that the application loaded the add-in.
+
+## Connect an MCP client
+
+1. Open a test drawing or model. In Plant 3D, open a test project.
+2. Choose **BIMEngine MCP → Settings**. For a client on the same computer, select **This computer**. If you change the port or mode, click **Save & Apply**.
+3. Check that the service is **Running**. If stopped, close Settings and click **Start Service** on the ribbon. Reopen Settings and use the copy button beside **Endpoint URL**.
+4. In your MCP client, add an HTTP server and paste the full URL including `/mcp`. Refresh the tool list or restart the client after saving. Keep Autodesk open while using its tools.
+
+<p align="center">
+  <img src="images/connection.png" width="490" alt="Example Revit settings with the local server running on port 8085">
+</p>
+
+For clients that use an `mcp_servers` TOML table, add the sections for the applications you use. Edit any existing entries in place to avoid duplicate names. Replace the default addresses if your settings differ.
+
+```toml
+[mcp_servers.bimengine-revit]
+url = "http://127.0.0.1:8085/mcp"
+
+[mcp_servers.bimengine-autocad]
+url = "http://127.0.0.1:8086/mcp"
+
+[mcp_servers.bimengine-plant3d]
+url = "http://127.0.0.1:8087/mcp"
+```
+
+### Check the connection without editing a document
+
+| Application | First tool to request | Expected response |
+| --- | --- | --- |
+| Revit | `ce_rvt_doc_list` | The open Revit documents |
+| AutoCAD | `ce_cad_doc_list` | The open drawings |
+| Plant 3D | `ce_plant_project_active` | The active project or a message that no project is active |
+
+Confirm the correct model or drawing before requesting edits. Use a copy of the project for your first changes.
+
+## Scripts and network access
+
+**Script execution** defaults to On. A script can run with your Windows permissions. Connect only clients you trust. Each product remembers its own switch and policy.
+
+- **Stop Scripts** turns off script execution across restarts. **Start Scripts** enables it again.
+- **Native First** prioritizes built-in tools. A script request must explain the missing capability.
+- **Native Only** limits the client to built-in tools. **Unrestricted** allows script requests when script execution is enabled.
+
+Setup works without PowerShell. The add-ins' separate Windows dialog automation worker still uses PowerShell and may be restricted by company policy.
+
+**This computer** uses a local endpoint without a key. For a client on another machine, select **Local network (LAN)**, choose the appropriate adapter and save. Copy the displayed LAN address and use **Copy LAN key**. Configure your client to send `Authorization: Bearer <key>` on every request. Keep the key in your client's secret store. **Reset key** invalidates the old key for future requests.
+
+Each key belongs to one product and Windows account. Never put keys in URLs, screenshots, logs or issue reports. HTTP is unencrypted. Use a protected private network or an encrypted tunnel and keep the endpoint off the public internet.
+
+## Maintenance
+
+Keep the EXE or download it again. This version uses Setup for maintenance and does not register a Windows Installed apps entry.
+
+| Goal | In Setup |
 | --- | --- |
-| Revit | `Autodesk\Revit\Addins\2027\BIMEngine.Revit.MCP.addin` and the adjacent `BIMEngine.Revit.MCP` folder |
-| AutoCAD | `Autodesk\ApplicationPlugins\BIMEngine.AutoCAD.MCP.bundle` |
-| Plant 3D | `Autodesk\ApplicationPlugins\BIMEngine.Plant3D.MCP.bundle` |
+| Check for a release | Click **Check for updates**. If a newer version is available, open the release page and download the new EXE. The add-ins do not check GitHub in the background. |
+| Upgrade | Open the newer EXE and choose **Update**. If 1.2.1 already works, the installer refresh requires no reinstall. |
+| Restore missing or damaged files | Choose **Repair** and select the affected add-in. |
+| Remove one product | Choose **Uninstall**, select the product and review. Settings, scripts and backups are retained. |
 
-Settings, scripts, logs and installer files live under `C:\bim-engine-labs`. The installer keeps a per-user cache and inventory under `Installer` and recovery copies under `Backups`. Your account needs write access to the data location. Ask your administrator for a private, writable folder there if needed.
+## Manual installation
+
+Download the [individual ZIP for your application](README.md#manual-downloads). Close the affected hosts, back up existing BIMEngine entries and extract the ZIP to a fresh folder. Follow its `INSTALL.txt`. Keep the folder structure intact, including the bundled DLLs, runtimes and Engines files.
+
+| Product | Copy | Destination |
+| --- | --- | --- |
+| Revit | `BIMEngine.Revit.MCP.addin` and the `BIMEngine.Revit.MCP` folder | `%APPDATA%\Autodesk\Revit\Addins\2027` |
+| AutoCAD | `BIMEngine.AutoCAD.MCP.bundle` | `%APPDATA%\Autodesk\ApplicationPlugins` |
+| Plant 3D | `BIMEngine.Plant3D.MCP.bundle` | `%APPDATA%\Autodesk\ApplicationPlugins` |
 
 ## Troubleshooting
 
-- **No products detected** — Check that you have the 2027 release. For a custom installation, follow the product ZIP's manual instructions.
-- **Address already in use** — Select a free port in Settings, save, and update your client with the new endpoint.
-- **Unauthorized on LAN** — Copy the key from the correct application and Windows user. Send it as a bearer token. Do not put it in the endpoint URL.
-- **Host is open or a file is locked** — Save and close all instances of the affected program. AutoCAD and Plant share the same executable. Retry when both are closed.
-- **Unmanaged files** — Move any personal files outside the add-in folder before retrying. If the add-in definition belongs to another product or year, inspect it before making any changes.
-- **Recovery required** — Keep the recovery folder and the installer log. If Setup finds `pending-change.json`, have the installation owner reconcile the backup journal with the installed files and inventory before clearing the marker. Avoid repeatedly running Setup.
-- **Files verified but log unavailable** — The completed operation was verified. Check write access to the log before your next operation.
-- **Checksum mismatch** — Download a fresh installer and ZIP files from the same release. Keep each version in a separate directory.
+| Symptom | What to check |
+| --- | --- |
+| “Running scripts is disabled” mentions `Setup.ps1` | Download the current EXE and check file version **1.2.1.1**. Leave the Windows execution policy unchanged. |
+| Windows blocks the EXE | Ask IT to review the unsigned file and its SHA-256. |
+| No product detected | Check the Autodesk version and installation path. Use the product ZIP for a custom location if needed. |
+| Product is greyed out | **Up to date** means this version is already installed. Use **Repair** only if files need restoring. |
+| No ribbon panel | Check that the correct user installed the add-in, then check the manual paths above and the host's trust prompts. |
+| Connection fails | Use the current URL from Settings, confirm **Running** and refresh your client. If a port is occupied, choose a free one and save. |
+| LAN request returns 401 | Copy the key again from the correct application and account. Check the bearer header and the selected adapter. |
+| File in use or access denied | Close affected hosts. Ask IT to check write access to the profile and data folder. |
+| Recovery required | Preserve the pending record, logs and backup folder. Stop further changes and seek support. |
 
-See [connection and script safety](README.md#before-you-connect) before enabling LAN access.
+Settings, scripts and logs live under `C:\bim-engine-labs`. Look for `Installer\<user SID>\Install.log` and the backup location reported by Setup. Backups normally live under `Backups`. With a redirected profile, they can be under `%APPDATA%\BIMEngine\Backups`.
+
+[Open an issue](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/issues/new) with the host and file versions, expected behavior and steps using a test project. Remove credentials, private project details and personal paths.
