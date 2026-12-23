@@ -10,11 +10,11 @@ Control **Revit 2027**, **AutoCAD 2027** and **AutoCAD Plant 3D 2027** from an M
 
 AutoCAD rejects direct C# script assignments to `Viewport.On` before execution, including rollback trials. Reading the property remains supported. This prevents a known native crash during viewport preparation. Choose **Update** to apply the fix to an existing installation.
 
-Setup includes all three add-ins for offline installation and uses Windows PowerShell 5.1 with WPF. If your organization restricts scripts, use the [manual ZIP instructions](INSTALL.md#manual-installation). Keep your Windows execution policy unchanged.
+**Setup 1.2.2.1** includes all three add-ins and installs them offline without PowerShell. If an earlier installer reported that scripts were disabled, download the EXE again. Leave your Windows execution policy unchanged. If the 1.2.2 add-ins already work, you can keep them.
 
 ## Install
 
-Use Windows x64 with .NET Framework 4.8 or later and at least one supported Autodesk 2027 application. Setup is unsigned. Check the [SHA-256 digest](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.2/SHA256SUMS.txt) and follow your organization's software policy.
+Use Windows x64 with .NET Framework 4.8 or later and at least one supported Autodesk 2027 application. Setup is unsigned. Check the [SHA-256 digest](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.2.2) and follow your organization's software policy.
 
 1. Save your work and close the applications you want to update. Close **both** AutoCAD and Plant 3D for either CAD add-in.
 2. Run the EXE as the Windows user who runs Autodesk. Select the products you need, choose **Review install**, then **Install**. For an older version, choose **Update**.
