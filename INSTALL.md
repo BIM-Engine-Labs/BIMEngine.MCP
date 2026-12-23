@@ -1,13 +1,13 @@
-# Install and use BIMEngine MCP 1.2.1
+# Install and use BIMEngine MCP 1.2.2
 
-[Download Setup for Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.1/BIMEngine.Setup.exe) · [Quick start](README.md) · [الشرح بالعربية](README.ar.md)
+[Download Setup for Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.2/BIMEngine.Setup.exe) · [Quick start](README.md) · [الشرح بالعربية](README.ar.md)
 
 ## Before you start
 
 - Use a Windows x64 PC with .NET Framework 4.8 or later and Revit, AutoCAD or AutoCAD Plant 3D **2027** installed.
 - Sign in as the Windows user who runs Autodesk. The add-ins install in that user's profile. The account also needs write access to `C:\bim-engine-labs`.
-- The current installer has **file version 1.2.1.1**. In Explorer, open **Properties → Details** to check. The add-in version displayed in Setup is **1.2.1**.
-- The EXE is unsigned. Follow your organization's software policy. To verify your download, run the following in **Command Prompt** in the download folder. Compare the result with the SHA-256 value in the [release notes](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.2.1). Stop if it differs.
+- Setup and the three add-ins are version **1.2.2**. The EXE requires Windows PowerShell 5.1 with WPF. Use the manual ZIP instructions below if your organization restricts scripts.
+- The EXE is unsigned. Follow your organization's software policy. To verify your download, run the following in **Command Prompt** in the download folder. Compare the result with the SHA-256 value in [SHA256SUMS.txt](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.2/SHA256SUMS.txt). Stop if it differs.
 
 ```bat
 certutil -hashfile BIMEngine.Setup.exe SHA256
@@ -16,7 +16,7 @@ certutil -hashfile BIMEngine.Setup.exe SHA256
 ## Install with Setup
 
 1. Save your work and close Revit if changing its add-in. For either CAD add-in, close **AutoCAD**, **Plant 3D** and any running **Core Console** sessions.
-2. Run `BIMEngine.Setup.exe`. The EXE includes all three packages and works offline without invoking PowerShell.
+2. Run `BIMEngine.Setup.exe`. The EXE includes all three packages and works offline.
 3. Choose **Install** for a new add-in or **Update** for an older one. Select only the applications you want. Setup checks for supported 2027 installations.
 4. Choose **Review install** or **Review update**. Expand **Installation locations and scope** to check the destinations. Use **Back** to change your selection.
 5. Confirm the action. Wait for verification and select **Done**.
@@ -69,7 +69,7 @@ Confirm the correct model or drawing before requesting edits. Use a copy of the 
 - **Native First** prioritizes built-in tools. A script request must explain the missing capability.
 - **Native Only** limits the client to built-in tools. **Unrestricted** allows script requests when script execution is enabled.
 
-Setup works without PowerShell. The add-ins' separate Windows dialog automation worker still uses PowerShell and may be restricted by company policy.
+The add-ins' separate Windows dialog automation worker also uses PowerShell and may be restricted by company policy.
 
 **This computer** uses a local endpoint without a key. For a client on another machine, select **Local network (LAN)**, choose the appropriate adapter and save. Copy the displayed LAN address and use **Copy LAN key**. Configure your client to send `Authorization: Bearer <key>` on every request. Keep the key in your client's secret store. **Reset key** invalidates the old key for future requests.
 
@@ -82,7 +82,7 @@ Keep the EXE or download it again. This version uses Setup for maintenance and d
 | Goal | In Setup |
 | --- | --- |
 | Check for a release | Click **Check for updates**. If a newer version is available, open the release page and download the new EXE. The add-ins do not check GitHub in the background. |
-| Upgrade | Open the newer EXE and choose **Update**. If 1.2.1 already works, the installer refresh requires no reinstall. |
+| Upgrade | Open the newer EXE and choose **Update**. To get the AutoCAD C# viewport fix from 1.2.1, select AutoCAD and confirm the update. |
 | Restore missing or damaged files | Choose **Repair** and select the affected add-in. |
 | Remove one product | Choose **Uninstall**, select the product and review. Settings, scripts and backups are retained. |
 
@@ -100,7 +100,7 @@ Download the [individual ZIP for your application](README.md#manual-downloads). 
 
 | Symptom | What to check |
 | --- | --- |
-| “Running scripts is disabled” mentions `Setup.ps1` | Download the current EXE and check file version **1.2.1.1**. Leave the Windows execution policy unchanged. |
+| “Running scripts is disabled” mentions `Setup.ps1` | Leave the Windows execution policy unchanged. Use the manual ZIP instructions above or ask IT for help. |
 | Windows blocks the EXE | Ask IT to review the unsigned file and its SHA-256. |
 | No product detected | Check the Autodesk version and installation path. Use the product ZIP for a custom location if needed. |
 | Product is greyed out | **Up to date** means this version is already installed. Use **Repair** only if files need restoring. |

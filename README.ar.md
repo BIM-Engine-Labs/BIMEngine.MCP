@@ -2,19 +2,19 @@
 
 تتيح لك الإضافات استخدام عميل MCP مع **Revit وAutoCAD وPlant 3D إصدار 2027**. تشتغل كل إضافة داخل البرنامج الخاص بها، ويمكنك تثبيت إضافة واحدة أو أكثر.
 
-**[تحميل المثبّت الشامل لويندوز 64 بت](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.1/BIMEngine.Setup.exe)**
+**[تحميل المثبّت الشامل لويندوز 64 بت](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.2/BIMEngine.Setup.exe)**
 
-[English](README.md) · [شرح التثبيت والصيانة بالتفصيل](INSTALL.md) · [ملاحظات الإصدار وبصمات الملفات](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.2.1)
+[English](README.md) · [شرح التثبيت والصيانة بالتفصيل](INSTALL.md) · [ملاحظات الإصدار وبصمات الملفات](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.2.2)
 
-## ما الجديد في 1.2.1؟
+## ما الجديد في 1.2.2؟
 
-يعمل المثبّت المحدّث بدون تشغيل PowerShell، ويحتوي على الإضافات الثلاث للعمل دون إنترنت. إذا ظهرت لك رسالة `running scripts is disabled` عند فتح المثبّت القديم، حمّل ملف EXE من الرابط أعلاه. تأكد من رقم الملف **1.2.1.1** من **Properties → Details**. يمكنك ترك سياسة ويندوز كما هي.
+يرفض AutoCAD الإسناد المباشر إلى `Viewport.On` في سكربتات C# قبل التنفيذ، بما في ذلك تجارب التراجع. تظل قراءة الخاصية متاحة. يمنع هذا الإصلاح سببًا معروفًا لتعطل AutoCAD أثناء تجهيز نوافذ العرض. اختر **Update** لتطبيق الإصلاح على نسخة مثبتة.
 
-إصدار الإضافات نفسها ما زال **1.2.1**. لو كانت تعمل عندك بالفعل، فلا حاجة لإعادة تثبيتها.
+يشمل المثبّت الإضافات الثلاث للتثبيت دون إنترنت، ويستخدم Windows PowerShell 5.1 مع WPF. إذا كانت سياسة العمل تقيّد تشغيل السكربتات، فاتبع [خطوات التثبيت اليدوي](INSTALL.md#manual-installation) دون تغيير سياسة ويندوز.
 
 ## التثبيت
 
-تحتاج إلى ويندوز 64 بت و‎.NET Framework 4.8 أو أحدث، مع تثبيت برنامج Autodesk المطلوب بإصدار 2027. المثبّت غير موقّع رقميًا. راجع سياسة شركتك وقارن بصمة SHA-256 بالقيمة المنشورة في ملاحظات الإصدار.
+تحتاج إلى ويندوز 64 بت و‎.NET Framework 4.8 أو أحدث، مع تثبيت برنامج Autodesk المطلوب بإصدار 2027. المثبّت غير موقّع رقميًا. راجع سياسة شركتك وقارن بصمة SHA-256 بالقيمة المنشورة في [ملف البصمات](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.2/SHA256SUMS.txt).
 
 1. احفظ عملك وأغلق البرنامج المطلوب. عند تثبيت إضافة AutoCAD أو Plant 3D أغلق البرنامجين معًا.
 2. افتح `BIMEngine.Setup.exe` من حساب ويندوز الذي تستخدمه مع Autodesk. يحتاج الحساب إلى صلاحية الكتابة في مجلد المستخدم و`C:\bim-engine-labs`.
@@ -56,7 +56,7 @@
 
 يكفي ملف EXE للتثبيت المعتاد. للتثبيت اليدوي فقط، اختر ملف البرنامج واتبع التعليمات في `INSTALL.txt`.
 
-[Revit ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.1/BIMEngine.Revit.MCP-2027-1.2.1.zip) · [AutoCAD ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.1/BIMEngine.AutoCAD.MCP-2027-1.2.1.zip) · [Plant 3D ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.1/BIMEngine.Plant3D.MCP-2027-1.2.1.zip)
+[Revit ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.2/BIMEngine.Revit.MCP-2027-1.2.2.zip) · [AutoCAD ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.2/BIMEngine.AutoCAD.MCP-2027-1.2.2.zip) · [Plant 3D ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.2.2/BIMEngine.Plant3D.MCP-2027-1.2.2.zip)
 
 ملفات **Source code** التي يضيفها GitHub تلقائيًا تحتوي على وثائق المستودع العام فقط.
 
