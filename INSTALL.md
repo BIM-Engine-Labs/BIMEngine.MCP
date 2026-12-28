@@ -1,13 +1,13 @@
-# Install and use BIMEngine MCP 1.3.1
+# Install and use BIMEngine MCP 1.3.2
 
-[Download Setup for Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.1/BIMEngine.Setup.exe) · [Quick start](README.md) · [الشرح بالعربية](README.ar.md)
+[Download Setup for Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.2/BIMEngine.Setup.exe) · [Quick start](README.md) · [الشرح بالعربية](README.ar.md)
 
 ## Before you start
 
 - Use a Windows x64 PC with .NET Framework 4.8 or later and Revit, AutoCAD or AutoCAD Plant 3D **2027** installed.
 - Sign in as the Windows user who runs Autodesk. The add-ins install in that user's profile. The account also needs write access to `C:\bim-engine-labs`.
-- The current EXE has **file version 1.3.1.1**. In Explorer, open **Properties → Details** to check. Setup displays the add-in version **1.3.1**. Installation, updates, repair and removal work without PowerShell.
-- The EXE is unsigned. Follow your organization's software policy. To verify your download, run the following in **Command Prompt** in the download folder. Compare the result with the SHA-256 value in the [release notes](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.1). Stop if it differs.
+- The current EXE has **file version 1.3.2.1**. In Explorer, open **Properties → Details** to check. Setup displays the add-in version **1.3.2**. Installation, updates, repair and removal work without PowerShell.
+- The EXE is unsigned. Follow your organization's software policy. To verify your download, run the following in **Command Prompt** in the download folder. Compare the result with the SHA-256 value in the [release notes](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.2). Stop if it differs.
 
 ```bat
 certutil -hashfile BIMEngine.Setup.exe SHA256
@@ -100,7 +100,7 @@ Download the [individual ZIP for your application](README.md#manual-downloads). 
 
 | Symptom | What to check |
 | --- | --- |
-| “Running scripts is disabled” mentions `Setup.ps1` | Download Setup again and check file version **1.3.1.1**. Leave the Windows execution policy unchanged. |
+| “Running scripts is disabled” mentions `Setup.ps1` | Download Setup again and check file version **1.3.2.1**. Leave the Windows execution policy unchanged. |
 | Windows blocks the EXE | Ask IT to review the unsigned file and its SHA-256. |
 | No product detected | Check the Autodesk version and installation path. Use the product ZIP for a custom location if needed. |
 | Product is greyed out | **Up to date** means this version is already installed. Use **Repair** only if files need restoring. |
@@ -113,6 +113,27 @@ Download the [individual ZIP for your application](README.md#manual-downloads). 
 Settings, scripts and logs live under `C:\bim-engine-labs`. Look for `Installer\<user SID>\Install.log` and the backup location reported by Setup. Backups normally live under `Backups`. With a redirected profile, they can be under `%APPDATA%\BIMEngine\Backups`.
 
 [Open an issue](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/issues/new) with the host and file versions, expected behavior and steps using a test project. Remove credentials, private project details and personal paths.
+
+## Client changes in 1.3.2
+
+AutoCAD 2027 adds `ce_cad_flatshot_create` for static 2D views of selected model-space solids, surfaces, closed faceted meshes and local blocks. It works with scripts disabled under Native Only. Restart AutoCAD and reconnect your MCP client after an update. Search for `FLATSHOT` with `ce_cad_tool_search`, then request the schema and example from `ce_cad_tool_examples_get`.
+
+Use the active drawing's session ID and replace the example handle with a source handle from that drawing.
+
+```json
+{
+  "document": "<session ID>",
+  "dryRun": true,
+  "request": {
+    "sourceHandles": ["A1"],
+    "views": [{ "direction": "front" }, { "direction": "top" }],
+    "origin": [3000, 0, 0],
+    "spacing": 100
+  }
+}
+```
+
+Preview is the default. Check dimensions, placement and warnings. Set `dryRun` to `false` to create all views in a single operation. Existing blocks are protected. Inspect tangencies, intersections and hidden edges before sharing a drawing. Separate incompatible nonuniform block scales into independent requests.
 
 ## Client changes in 1.3.1
 
