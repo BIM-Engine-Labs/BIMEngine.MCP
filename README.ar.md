@@ -2,19 +2,19 @@
 
 تتيح لك الإضافات استخدام عميل MCP مع **Revit وAutoCAD وPlant 3D إصدار 2027**. تشتغل كل إضافة داخل البرنامج الخاص بها، ويمكنك تثبيت إضافة واحدة أو أكثر.
 
-**[تحميل المثبّت الشامل لويندوز 64 بت](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.3/BIMEngine.Setup.exe)**
+**[تحميل المثبّت الشامل لويندوز 64 بت](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.4/BIMEngine.Setup.exe)**
 
-[English](README.md) · [شرح التثبيت والصيانة بالتفصيل](INSTALL.md) · [ملاحظات الإصدار وبصمات الملفات](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.3)
+[English](README.md) · [شرح التثبيت والصيانة بالتفصيل](INSTALL.md) · [ملاحظات الإصدار وبصمات الملفات](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.4)
 
-## ما الجديد في 1.3.3؟
+## ما الجديد في 1.3.4؟
 
-يحافظ AutoCAD وPlant 3D على مكان الرسم عند تصدير PDF بالمقاس الأفقي المكافئ. يدعم البحث أشكال اللام والألف، ويمكن تفعيل `pdfiumSearch` للعبارات العربية المختلطة بأكواد إنجليزية في PDFium. يحدّد Revit المناظر التي لا تدعم تحويل إحداثيات النموذج إلى الورقة. يظل إنشاء السلالم متعددة القلبات `MultiFlight` تجريبيًا.
+يعالج الإصدار مشكلة اتصال القلبات والبسطات في السلالم الخرسانية متعددة القلبات في Revit 2027. تتصل أجزاء الدرابزين عند البسطات. اختبرنا سلالم من ثلاث وأربع قلبات بعد الحفظ وإعادة الفتح. راجع نوع الدرابزين في المعاينة وتحقق من العرض الصافي والخلوص في مشروعك. يظل تصدير PDF الأفقي والبحث بالعربية متاحين في AutoCAD وPlant 3D.
 
-يثبّت **Setup 1.3.3.1** الإضافات الثلاث دون اتصال بالإنترنت ودون PowerShell. للتحديث اختر **Update**. راجع اسم المستند وقيمة dryRun في الأوامر المحفوظة، وجرّبها على نسخ مستقلة أولًا.
+يثبّت **Setup 1.3.4.1** الإضافات الثلاث دون اتصال بالإنترنت ودون PowerShell. للتحديث اختر **Update**. راجع اسم المستند وقيمة dryRun في الأوامر المحفوظة، وجرّبها على نسخ مستقلة أولًا.
 
 ## التثبيت
 
-تحتاج إلى ويندوز 64 بت و‎.NET Framework 4.8 أو أحدث، مع تثبيت برنامج Autodesk المطلوب بإصدار 2027. المثبّت غير موقّع رقميًا. راجع سياسة شركتك وقارن بصمة SHA-256 بالقيمة المنشورة في [ملاحظات الإصدار](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.3).
+تحتاج إلى ويندوز 64 بت و‎.NET Framework 4.8 أو أحدث، مع تثبيت برنامج Autodesk المطلوب بإصدار 2027. المثبّت غير موقّع رقميًا. راجع سياسة شركتك وقارن بصمة SHA-256 بالقيمة المنشورة في [ملاحظات الإصدار](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.4).
 
 1. احفظ عملك وأغلق البرنامج المطلوب. عند تثبيت إضافة AutoCAD أو Plant 3D أغلق البرنامجين معًا.
 2. افتح `BIMEngine.Setup.exe` من حساب ويندوز الذي تستخدمه مع Autodesk. يحتاج الحساب إلى صلاحية الكتابة في مجلد المستخدم و`C:\bim-engine-labs`.
@@ -56,7 +56,7 @@
 
 يكفي ملف EXE للتثبيت المعتاد. للتثبيت اليدوي فقط، اختر ملف البرنامج واتبع التعليمات في `INSTALL.txt`.
 
-[Revit ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.3/BIMEngine.Revit.MCP-2027-1.3.3.zip) · [AutoCAD ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.3/BIMEngine.AutoCAD.MCP-2027-1.3.3.zip) · [Plant 3D ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.3/BIMEngine.Plant3D.MCP-2027-1.3.3.zip)
+[Revit ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.4/BIMEngine.Revit.MCP-2027-1.3.4.zip) · [AutoCAD ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.4/BIMEngine.AutoCAD.MCP-2027-1.3.4.zip) · [Plant 3D ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.4/BIMEngine.Plant3D.MCP-2027-1.3.4.zip)
 
 ملفات **Source code** التي يضيفها GitHub تلقائيًا تحتوي على وثائق المستودع العام فقط.
 

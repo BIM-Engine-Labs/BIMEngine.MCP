@@ -2,19 +2,19 @@
 
 Control **Revit 2027**, **AutoCAD 2027** and **AutoCAD Plant 3D 2027** from an MCP client. Each add-in runs inside its Autodesk application. Start by asking your client which model, drawing or project is open.
 
-**[Download BIMEngine.Setup.exe · Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.3/BIMEngine.Setup.exe)**
+**[Download BIMEngine.Setup.exe · Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.4/BIMEngine.Setup.exe)**
 
-[العربية](README.ar.md) · [Installation guide](INSTALL.md) · [Release notes and checksums](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.3)
+[العربية](README.ar.md) · [Installation guide](INSTALL.md) · [Release notes and checksums](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.4)
 
-## What changed in v1.3.3
+## What changed in v1.3.4
 
-AutoCAD and Plant 3D keep the drawing in place when exporting a matching landscape PDF. Arabic search now recognizes lam-alef forms. For mixed Arabic and Latin labels in PDFium, enable `pdfiumSearch`. Revit sheet audits report which views cannot map model coordinates to paper. MultiFlight stair creation remains experimental.
+Revit 2027 now builds concrete MultiFlight stairs with split railings that meet at the landings. Three and four flights were tested after saving and reopening. Review the planned railing type and check clearances in your project. AutoCAD and Plant 3D retain landscape PDF export and Arabic search.
 
-**Setup 1.3.3.1** installs all three add-ins offline without PowerShell. Choose **Update** for an existing installation. Review the [changes for MCP clients](INSTALL.md#client-changes-in-133) before running saved workflows.
+**Setup 1.3.4.1** installs all three add-ins offline without PowerShell. Choose **Update** for an existing installation. Review the [changes for MCP clients](INSTALL.md#client-changes-in-134) before running saved workflows.
 
 ## Install
 
-Use Windows x64 with .NET Framework 4.8 or later and at least one supported Autodesk 2027 application. Setup is unsigned. Check the [SHA-256 digest](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.3) and follow your organization's software policy.
+Use Windows x64 with .NET Framework 4.8 or later and at least one supported Autodesk 2027 application. Setup is unsigned. Check the [SHA-256 digest](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.4) and follow your organization's software policy.
 
 1. Save your work and close the applications you want to update. Close **both** AutoCAD and Plant 3D for either CAD add-in.
 2. Run the EXE as the Windows user who runs Autodesk. Select the products you need, choose **Review install**, then **Install**. For an older version, choose **Update**.
@@ -46,7 +46,7 @@ The screenshot uses an example Revit session. If you changed the port, use the a
 
 Most users only need the EXE. For manual deployment, choose one ZIP and follow its `INSTALL.txt`.
 
-[Revit ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.3/BIMEngine.Revit.MCP-2027-1.3.3.zip) · [AutoCAD ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.3/BIMEngine.AutoCAD.MCP-2027-1.3.3.zip) · [Plant 3D ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.3/BIMEngine.Plant3D.MCP-2027-1.3.3.zip)
+[Revit ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.4/BIMEngine.Revit.MCP-2027-1.3.4.zip) · [AutoCAD ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.4/BIMEngine.AutoCAD.MCP-2027-1.3.4.zip) · [Plant 3D ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.4/BIMEngine.Plant3D.MCP-2027-1.3.4.zip)
 
 GitHub's **Source code** archives contain this public documentation. Use the files linked above to install the add-ins.
 
