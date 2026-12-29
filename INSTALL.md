@@ -1,13 +1,13 @@
-# Install and use BIMEngine MCP 1.3.4
+# Install and use BIMEngine MCP 1.3.5
 
-[Download Setup for Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.4/BIMEngine.Setup.exe) · [Quick start](README.md) · [الشرح بالعربية](README.ar.md)
+[Download Setup for Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.5/BIMEngine.Setup.exe) · [Quick start](README.md) · [الشرح بالعربية](README.ar.md)
 
 ## Before you start
 
 - Use a Windows x64 PC with .NET Framework 4.8 or later and Revit, AutoCAD or AutoCAD Plant 3D **2027** installed.
 - Sign in as the Windows user who runs Autodesk. The add-ins install in that user's profile. The account also needs write access to `C:\bim-engine-labs`.
-- The current EXE has **file version 1.3.4.1**. In Explorer, open **Properties → Details** to check. Setup displays the add-in version **1.3.4**. Installation, updates, repair and removal work without PowerShell.
-- The EXE is unsigned. Follow your organization's software policy. To verify your download, run the following in **Command Prompt** in the download folder. Compare the result with the SHA-256 value in the [release notes](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.4). Stop if it differs.
+- The current EXE has **file version 1.3.5.1**. In Explorer, open **Properties → Details** to check. Setup displays the add-in version **1.3.5**. Installation, updates, repair and removal work without PowerShell.
+- The EXE is unsigned. Follow your organization's software policy. To verify your download, run the following in **Command Prompt** in the download folder. Compare the result with the SHA-256 value in the [release notes](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.5). Stop if it differs.
 
 ```bat
 certutil -hashfile BIMEngine.Setup.exe SHA256
@@ -100,7 +100,7 @@ Download the [individual ZIP for your application](README.md#manual-downloads). 
 
 | Symptom | What to check |
 | --- | --- |
-| “Running scripts is disabled” mentions `Setup.ps1` | Download Setup again and check file version **1.3.4.1**. Leave the Windows execution policy unchanged. |
+| “Running scripts is disabled” mentions `Setup.ps1` | Download Setup again and check file version **1.3.5.1**. Leave the Windows execution policy unchanged. |
 | Windows blocks the EXE | Ask IT to review the unsigned file and its SHA-256. |
 | No product detected | Check the Autodesk version and installation path. Use the product ZIP for a custom location if needed. |
 | Product is greyed out | **Up to date** means this version is already installed. Use **Repair** only if files need restoring. |
@@ -113,6 +113,15 @@ Download the [individual ZIP for your application](README.md#manual-downloads). 
 Settings, scripts and logs live under `C:\bim-engine-labs`. Look for `Installer\<user SID>\Install.log` and the backup location reported by Setup. Backups normally live under `Backups`. With a redirected profile, they can be under `%APPDATA%\BIMEngine\Backups`.
 
 [Open an issue](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/issues/new) with the host and file versions, expected behavior and steps using a test project. Remove credentials, private project details and personal paths.
+
+## Client changes in 1.3.5
+
+In AutoCAD 2027, you can link each extension origin of a linear or aligned dimension to a separate feature in Model space. Keep both source features visible. Use a copy of the drawing to test the workflow.
+
+1. Get the active session ID with `ce_cad_doc_list`. Run `ce_cad_dimension_associativity_get` with `handle` and `details=true`, or use `handles`, `space`, `layer`, `offset` and `limit` to inspect a page. Supply `tolerance` in drawing units to see nearby candidates. Review any ambiguous points before selecting a reference.
+2. Preview `ce_cad_dimension_reassociate` with `request.anchors`. Set each anchor's `point` to 1 or 2 and supply `entityHandle` and `feature`. Use a zero-based `index` for a polyline vertex and list nested block instances in `blockPath` from outermost to innermost. Omit a healthy point to keep it. The existing LINE workflow still accepts `handle` and `sourceHandle` together.
+3. Compare the proposed measurement and printed value. To apply, repeat the same request with `request.previewToken` from the preview and top-level `dryRun=false`. Preview again if the drawing or references change. New linear and aligned dimensions accept the same anchors. In a creation batch, place anchors in each item's `args` and use one token for the batch.
+4. After editing geometry through the API, use `ce_cad_regen` with `request.associativeDimensions=true` to refresh existing associations across the drawing. Verify the measurement with `ce_cad_dimension_get`. External and cross-space references are outside the supported repair scope.
 
 ## Client changes in 1.3.4
 
