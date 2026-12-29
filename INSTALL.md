@@ -1,13 +1,13 @@
-# Install and use BIMEngine MCP 1.3.2
+# Install and use BIMEngine MCP 1.3.3
 
-[Download Setup for Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.2/BIMEngine.Setup.exe) · [Quick start](README.md) · [الشرح بالعربية](README.ar.md)
+[Download Setup for Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.3/BIMEngine.Setup.exe) · [Quick start](README.md) · [الشرح بالعربية](README.ar.md)
 
 ## Before you start
 
 - Use a Windows x64 PC with .NET Framework 4.8 or later and Revit, AutoCAD or AutoCAD Plant 3D **2027** installed.
 - Sign in as the Windows user who runs Autodesk. The add-ins install in that user's profile. The account also needs write access to `C:\bim-engine-labs`.
-- The current EXE has **file version 1.3.2.1**. In Explorer, open **Properties → Details** to check. Setup displays the add-in version **1.3.2**. Installation, updates, repair and removal work without PowerShell.
-- The EXE is unsigned. Follow your organization's software policy. To verify your download, run the following in **Command Prompt** in the download folder. Compare the result with the SHA-256 value in the [release notes](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.2). Stop if it differs.
+- The current EXE has **file version 1.3.3.1**. In Explorer, open **Properties → Details** to check. Setup displays the add-in version **1.3.3**. Installation, updates, repair and removal work without PowerShell.
+- The EXE is unsigned. Follow your organization's software policy. To verify your download, run the following in **Command Prompt** in the download folder. Compare the result with the SHA-256 value in the [release notes](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.3). Stop if it differs.
 
 ```bat
 certutil -hashfile BIMEngine.Setup.exe SHA256
@@ -100,7 +100,7 @@ Download the [individual ZIP for your application](README.md#manual-downloads). 
 
 | Symptom | What to check |
 | --- | --- |
-| “Running scripts is disabled” mentions `Setup.ps1` | Download Setup again and check file version **1.3.2.1**. Leave the Windows execution policy unchanged. |
+| “Running scripts is disabled” mentions `Setup.ps1` | Download Setup again and check file version **1.3.3.1**. Leave the Windows execution policy unchanged. |
 | Windows blocks the EXE | Ask IT to review the unsigned file and its SHA-256. |
 | No product detected | Check the Autodesk version and installation path. Use the product ZIP for a custom location if needed. |
 | Product is greyed out | **Up to date** means this version is already installed. Use **Repair** only if files need restoring. |
@@ -113,6 +113,16 @@ Download the [individual ZIP for your application](README.md#manual-downloads). 
 Settings, scripts and logs live under `C:\bim-engine-labs`. Look for `Installer\<user SID>\Install.log` and the backup location reported by Setup. Backups normally live under `Backups`. With a redirected profile, they can be under `%APPDATA%\BIMEngine\Backups`.
 
 [Open an issue](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/issues/new) with the host and file versions, expected behavior and steps using a test project. Remove credentials, private project details and personal paths.
+
+## Client changes in 1.3.3
+
+AutoCAD and Plant 3D now select a matching landscape sheet for supported single-page PDF exports. The original print scale, clip and origin stay in place. Check `landscape.applied` in the plot result. Set `request.autoLandscape=false` to keep the original PDF rotation. An unavailable matching size or unsupported PDF structure keeps the original page.
+
+For mixed Arabic and Latin engineering labels in PDFium, set `request.pdfiumSearch=true` in `ce_cad_plot_pdf` or `ce_cad_pdf_export`. The option is off by default because some viewers may reorder text on copy or highlight another part of the label. Re-export old sheets to use the new behavior. A PDF with no detectable marks or an unexpected requested scale fails validation. Review the output before issuing drawings.
+
+In Revit, request `includeHandoff=true` in `ce_rvt_sheet_layout_audit`. A viewport with no usable affine projection has an empty `transforms` array and a `projectionUnavailableReason`. Do not map coordinates with a missing or ambiguous transform. For batch edits check `outcome` and `idScope` before using any returned IDs.
+
+MultiFlight stair creation is experimental. Revit can reject overlapping lines or a discontinuous railing. Check rollback and inspect the model before another attempt. Use a verified design for production.
 
 ## Client changes in 1.3.2
 
