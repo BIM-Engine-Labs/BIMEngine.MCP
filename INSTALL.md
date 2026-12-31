@@ -1,13 +1,13 @@
-# Install and use BIMEngine MCP 1.3.5
+# Install and use BIMEngine MCP 1.3.6
 
-[Download Setup for Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.5/BIMEngine.Setup.exe) · [Quick start](README.md) · [الشرح بالعربية](README.ar.md)
+[Download Setup for Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.6/BIMEngine.Setup.exe) · [Quick start](README.md) · [الشرح بالعربية](README.ar.md)
 
 ## Before you start
 
 - Use a Windows x64 PC with .NET Framework 4.8 or later and Revit, AutoCAD or AutoCAD Plant 3D **2027** installed.
 - Sign in as the Windows user who runs Autodesk. The add-ins install in that user's profile. The account also needs write access to `C:\bim-engine-labs`.
-- The current EXE has **file version 1.3.5.1**. In Explorer, open **Properties → Details** to check. Setup displays the add-in version **1.3.5**. Installation, updates, repair and removal work without PowerShell.
-- The EXE is unsigned. Follow your organization's software policy. To verify your download, run the following in **Command Prompt** in the download folder. Compare the result with the SHA-256 value in the [release notes](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.5). Stop if it differs.
+- The current EXE has **file version 1.3.6.1**. In Explorer, open **Properties → Details** to check. Setup displays the add-in version **1.3.6**. Installation, updates, repair and removal work without PowerShell.
+- The EXE is unsigned. Follow your organization's software policy. To verify your download, run the following in **Command Prompt** in the download folder. Compare the result with the SHA-256 value in the [release notes](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.6). Stop if it differs.
 
 ```bat
 certutil -hashfile BIMEngine.Setup.exe SHA256
@@ -100,7 +100,7 @@ Download the [individual ZIP for your application](README.md#manual-downloads). 
 
 | Symptom | What to check |
 | --- | --- |
-| “Running scripts is disabled” mentions `Setup.ps1` | Download Setup again and check file version **1.3.5.1**. Leave the Windows execution policy unchanged. |
+| “Running scripts is disabled” mentions `Setup.ps1` | Download Setup again and check file version **1.3.6.1**. Leave the Windows execution policy unchanged. |
 | Windows blocks the EXE | Ask IT to review the unsigned file and its SHA-256. |
 | No product detected | Check the Autodesk version and installation path. Use the product ZIP for a custom location if needed. |
 | Product is greyed out | **Up to date** means this version is already installed. Use **Repair** only if files need restoring. |
@@ -113,6 +113,14 @@ Download the [individual ZIP for your application](README.md#manual-downloads). 
 Settings, scripts and logs live under `C:\bim-engine-labs`. Look for `Installer\<user SID>\Install.log` and the backup location reported by Setup. Backups normally live under `Backups`. With a redirected profile, they can be under `%APPDATA%\BIMEngine\Backups`.
 
 [Open an issue](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/issues/new) with the host and file versions, expected behavior and steps using a test project. Remove credentials, private project details and personal paths.
+
+## Client changes in 1.3.6
+
+- In automatic AutoCAD and Plant 3D C# scripts, use `OpenObject(id, OpenMode.ForWrite)` to check ownership, erased IDs and write access. Avoid `UpgradeOpen` and `DowngradeOpen`. Leave the supplied transaction and database open. In a side database, open the object through its own transaction.
+- Keep draw-order changes separate from scripts that both erase entities and create associative hatches from boundary IDs. Keep live boundaries intact. A rollback trial still runs native cleanup.
+- A queued or running CAD script can cause an immediate `script_still_running` response. Inspect `ce_cad_script_status_get` with the active document ID or `ce_plant_script_status_get` with the full drawing path in `drawingPath`. A pending checkpoint may mean the script is active or interrupted. Inspect the model and backups before retrying. There is no automatic replay or drawing restore.
+- In all three products, return plain data. Copy each nested query to an array or list before closing its transaction. Avoid computed properties and raw Autodesk objects. Page results within 100,000 total entries and 8 MiB. The nesting limit is 16 for Revit and 32 for CAD.
+- Scripts still run with your privileges. Preflight checks cover selected C# expressions. They cannot rule out all native failures. Keep scripts disabled when not needed.
 
 ## Client changes in 1.3.5
 
