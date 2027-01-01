@@ -2,19 +2,19 @@
 
 Control **Revit 2027**, **AutoCAD 2027** and **AutoCAD Plant 3D 2027** from an MCP client. Each add-in runs inside its Autodesk application. Start by asking your client which model, drawing or project is open.
 
-**[Download BIMEngine.Setup.exe · Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.6/BIMEngine.Setup.exe)**
+**[Download BIMEngine.Setup.exe · Windows x64](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.7/BIMEngine.Setup.exe)**
 
-[العربية](README.ar.md) · [Installation guide](INSTALL.md) · [Release notes and checksums](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.6)
+[العربية](README.ar.md) · [Installation guide](INSTALL.md) · [Release notes and checksums](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.7)
 
-## What changed in v1.3.6
+## What changed in v1.3.7
 
-AutoCAD and Plant 3D check more C# script operations before execution. A second request cannot queue a delayed edit behind a live script. Check script status after an interruption. All three add-ins check script results before returning them to the client. Test saved scripts on copies first.
+In Plant 3D, previewing block or hatch creation in an ordinary DWG preserves its saved or modified state when no Plant project is open. Unsaved edits still prompt you to save. For script rollback trials, check the reported drawing flags and review the drawing before closing.
 
-**Setup 1.3.6.1** installs all three add-ins offline without PowerShell. Choose **Update** for an existing installation. Review the [changes for MCP clients](INSTALL.md#client-changes-in-136) before running saved workflows.
+**Setup 1.3.7.1** installs all three add-ins offline without PowerShell. Choose **Update** for an existing installation. Review the [changes for MCP clients](INSTALL.md#client-changes-in-137) before running saved workflows.
 
 ## Install
 
-Use Windows x64 with .NET Framework 4.8 or later and at least one supported Autodesk 2027 application. Setup is unsigned. Check the [SHA-256 digest](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.6) and follow your organization's software policy.
+Use Windows x64 with .NET Framework 4.8 or later and at least one supported Autodesk 2027 application. Setup is unsigned. Check the [SHA-256 digest](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/tag/v1.3.7) and follow your organization's software policy.
 
 1. Save your work and close the applications you want to update. Close **both** AutoCAD and Plant 3D for either CAD add-in.
 2. Run the EXE as the Windows user who runs Autodesk. Select the products you need, choose **Review install**, then **Install**. For an older version, choose **Update**.
@@ -46,7 +46,7 @@ The screenshot uses an example Revit session. If you changed the port, use the a
 
 Most users only need the EXE. For manual deployment, choose one ZIP and follow its `INSTALL.txt`.
 
-[Revit ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.6/BIMEngine.Revit.MCP-2027-1.3.6.zip) · [AutoCAD ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.6/BIMEngine.AutoCAD.MCP-2027-1.3.6.zip) · [Plant 3D ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.6/BIMEngine.Plant3D.MCP-2027-1.3.6.zip)
+[Revit ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.7/BIMEngine.Revit.MCP-2027-1.3.7.zip) · [AutoCAD ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.7/BIMEngine.AutoCAD.MCP-2027-1.3.7.zip) · [Plant 3D ZIP](https://github.com/BIM-Engine-Labs/BIMEngine.MCP/releases/download/v1.3.7/BIMEngine.Plant3D.MCP-2027-1.3.7.zip)
 
 GitHub's **Source code** archives contain this public documentation. Use the files linked above to install the add-ins.
 
